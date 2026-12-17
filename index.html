@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Speakout 3rd Edition B1 — Unit 1 Quick Quiz (Version A)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (100% Offline, Zero External Dependencies)
+       ========================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --base-font-size: 16px;
+
+      /* Light Theme (Speakout B1 Slate/Navy + Warm Amber-Gold) */
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f8fafc;
+      --bg-elevated: #ffffff;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #1e3a5f;
+      --navy-600: #254e7a;
+
+      --accent: #d97706;
+      --accent-hover: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-border: #fcd34d;
+      --accent-text: #92400e;
+
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 32px rgba(15, 23, 42, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111c33;
+      --bg-surface-alt: #16233d;
+      --bg-elevated: #1b2a47;
+      --border-subtle: #243554;
+      --border-strong: #334a73;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --navy-900: #09101d;
+      --navy-800: #13213c;
+      --navy-700: #2563eb;
+      --navy-600: #3b82f6;
+
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-border: rgba(245, 158, 11, 0.45);
+      --accent-text: #fcd34d;
+
+      --success: #4ade80;
+      --success-bg: rgba(34, 197, 94, 0.15);
+      --success-border: rgba(74, 222, 128, 0.4);
+
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.4);
+
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.18);
+      --warning-border: rgba(251, 191, 36, 0.45);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 38px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ==========================================================================
+       BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Disable selection during active exam on protected elements */
+    .exam-protected {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* ==========================================================================
+       GLOBAL TOP BAR (Theme + Font Size always accessible)
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-bar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--text-primary);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Exam-specific sticky sub-bar */
+    .exam-status-strip {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0.5rem 1rem 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .exam-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .q-counter {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      transition: all 0.25s ease;
+    }
+
+    .timer-pill.warn {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .timer-pill.danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      animation: pulseTimer 1s infinite ease-in-out;
+    }
+
+    @keyframes pulseTimer {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--navy-700), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & CARDS
+       ========================================================================== */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 5.5rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 1.4rem;
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       SCREEN 1: START SCREEN
+       ========================================================================== */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--navy-800);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.85rem;
+    }
+
+    [data-theme="dark"] .hero-badge {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+    }
+
+    .start-title {
+      margin: 0 0 0.25rem;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .start-subtitle {
+      margin: 0 0 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .stat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    .form-label .req {
+      color: var(--danger);
+    }
+
+    .form-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--bg-surface);
+    }
+
+    .form-error {
+      margin-top: 0.35rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .instructions-box {
+      margin: 1.25rem 0 1.4rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .instructions-box ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    .instructions-box li {
+      margin-bottom: 0.3rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 52px;
+      padding: 0.8rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      min-height: 46px;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-elevated);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       SCREEN 2: ACTIVE EXAM SCREEN
+       ========================================================================== */
+    .proctor-toast {
+      position: fixed;
+      top: 4.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      width: calc(100% - 2rem);
+      max-width: 540px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--warning-bg);
+      border: 1.5px solid var(--warning-border);
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+
+    .q-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .q-number-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--warning);
+    }
+
+    .question-stem {
+      font-size: 1.18rem;
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--text-primary);
+      margin-bottom: 1.35rem;
+    }
+
+    .blank-pill {
+      display: inline-block;
+      min-width: 5.5rem;
+      padding: 0.08rem 0.6rem;
+      margin: 0 0.15rem;
+      border-radius: var(--radius-sm);
+      border-bottom: 2.5px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      color: var(--text-muted);
+      text-align: center;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .blank-pill.filled {
+      background: var(--accent-soft);
+      border-bottom-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .dialogue-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .dialogue-line {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .speaker-tag {
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .option-card {
+      width: 100%;
+      min-height: 54px;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface-alt);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+
+    .option-card:active {
+      transform: scale(0.99);
+    }
+
+    .option-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .option-card.selected .option-letter {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .option-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Bottom Navigation Bar */
+    .exam-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .exam-bottom-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    .nav-grid-btn {
+      min-height: 46px;
+      padding: 0 0.9rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--border-strong);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* ==========================================================================
+       MODALS (Question Navigator & Submit Confirmation)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0.75rem;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .nav-cell {
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-cell.answered {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .nav-cell.answered {
+      background: var(--navy-700);
+      border-color: var(--navy-700);
+    }
+
+    .nav-cell.current {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .nav-cell.flagged::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .confirm-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .confirm-stat-box {
+      padding: 0.7rem 0.5rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+
+    .confirm-stat-num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .confirm-stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    .modal-actions > * {
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       SCREEN 3: RESULTS, DIAGNOSTIC, RECEIPT & REVIEW
+       ========================================================================== */
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.1rem;
+    }
+
+    .student-meta h2 {
+      margin: 0 0 0.2rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .student-meta p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .score-circle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 104px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-800), var(--navy-700));
+      color: #ffffff;
+    }
+
+    .score-big {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-pct {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .status-badge.clean {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-badge.warn {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    .status-badge.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .section-title {
+      margin: 0 0 0.9rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .diag-row {
+      margin-bottom: 0.85rem;
+    }
+
+    .diag-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .diag-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .diag-bar-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .diag-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--navy-700), var(--accent));
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Receipt Card */
+    .receipt-box {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1.5px dashed var(--border-strong);
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 0.95rem;
+    }
+
+    .receipt-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .telegram-gate-card {
+      border: 2px solid #229ED9;
+      background: linear-gradient(180deg, rgba(34, 158, 217, 0.08), var(--bg-surface) 60%);
+    }
+
+    .telegram-gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(34, 158, 217, 0.14);
+      color: #0284c7;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.65rem;
+    }
+
+    [data-theme="dark"] .telegram-gate-badge {
+      color: #38bdf8;
+    }
+
+    .btn-telegram {
+      width: 100%;
+      min-height: 54px;
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--radius-md);
+      background: #229ED9;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 6px 16px rgba(34, 158, 217, 0.32);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-telegram:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-telegram:active {
+      transform: scale(0.985);
+    }
+
+    .telegram-status-pill {
+      padding: 0.75rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .locked-review-card {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      background: var(--bg-surface-alt);
+      border: 1.5px dashed var(--border-strong);
+    }
+
+    .lock-icon-wrap {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 0.85rem;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .locked-review-title {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .locked-review-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    .page-footer {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 2.25rem;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+    }
+
+    /* Review Filters & Cards */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-pill {
+      padding: 0.4rem 0.78rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f172a;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .review-item {
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-surface-alt);
+    }
+
+    .review-item.is-correct {
+      border-left: 4px solid var(--success);
+    }
+
+    .review-item.is-wrong {
+      border-left: 4px solid var(--danger);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .review-sentence {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      line-height: 1.55;
+    }
+
+    .review-correct-word {
+      padding: 0.05rem 0.4rem;
+      border-radius: 5px;
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .review-answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.86rem;
+    }
+
+    .ans-tag {
+      font-weight: 700;
+    }
+
+    .ans-tag.ok { color: var(--success); }
+    .ans-tag.bad { color: var(--danger); }
+
+    .why-toggle {
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .why-drawer {
+      margin-top: 0.7rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       GLOBAL STICKY TOP BAR
+       ====================================================================== -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-mini">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">Speakout B1 • Unit 1 Quiz A</span>
+      </div>
+      <div class="top-controls">
+        <button type="button" id="fontDownBtn" class="icon-btn" title="Decrease font size" aria-label="Decrease font size">A-</button>
+        <button type="button" id="fontUpBtn" class="icon-btn" title="Increase font size" aria-label="Increase font size">A+</button>
+        <button type="button" id="themeToggleBtn" class="icon-btn" title="Toggle Light/Dark Mode" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+
+    <!-- Active Exam Sticky Sub-Bar (Visible only on Screen 2) -->
+    <div id="examStatusStrip" class="exam-status-strip hidden">
+      <div class="exam-status-row">
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <span id="headerQCounter" class="q-counter">Q 1 / 25</span>
+          <span id="headerSectionPill" class="section-pill">Grammar</span>
+        </div>
+        <div id="timerPill" class="timer-pill" aria-live="polite">
+          <span>⏱</span>
+          <span id="timerText">15:00</span>
+        </div>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="examProgressFill" class="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Focus-Loss Warning Toast -->
+  <div id="proctorToast" class="proctor-toast hidden" role="alert">
+    <span id="proctorToastMsg">⚠ Focus loss recorded — please stay on the quiz tab.</span>
+    <button type="button" id="dismissToastBtn" style="font-weight:800; padding:0.2rem 0.45rem;">✕</button>
+  </div>
+
+  <!-- ======================================================================
+       MAIN CONTENT CONTAINER
+       ====================================================================== -->
+  <main class="container">
+
+    <!-- ====================================================================
+         SCREEN 1: STUDENT START SCREEN
+         ==================================================================== -->
+    <section id="startScreen" class="card">
+      <div class="hero-badge">Speakout 3rd Edition • B1 • Unit 1 Quick Quiz A</div>
+      <h1 class="start-title">Unit 1 Quick Quiz (Version A)</h1>
+      <p class="start-subtitle">Teacher Hassani-Nejad</p>
+
+      <div class="stat-chips">
+        <span class="stat-chip">📝 25 Questions</span>
+        <span class="stat-chip">⏱ 15 Minutes</span>
+        <span class="stat-chip">🔀 Auto-Shuffled</span>
+      </div>
+
+      <form id="startForm" novalidate>
+        <div class="form-group">
+          <label for="studentNameInput" class="form-label">Student Full Name <span class="req">*</span></label>
+          <input type="text" id="studentNameInput" class="form-input" placeholder="e.g., Ali Rezaei" autocomplete="name" required />
+          <div id="nameError" class="form-error hidden">Please enter your full name to start the exam.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="studentClassInput" class="form-label">Class / Group <span style="font-weight:500; color:var(--text-muted);">(optional)</span></label>
+          <input type="text" id="studentClassInput" class="form-input" placeholder="e.g., B1 Evening" />
+        </div>
+
+        <div class="instructions-box">
+          <strong>Exam Instructions:</strong>
+          <ul>
+            <li>The <strong>15-minute countdown</strong> starts as soon as you tap <strong>Start Exam</strong>.</li>
+            <li>All 25 questions and A–D options are <strong>uniquely shuffled</strong> on your device.</li>
+            <li>Stay on this tab during the quiz — leaving the tab or switching apps is recorded on your receipt.</li>
+            <li>At the end, you <strong>must send your verified result to your class Telegram group</strong> to complete submission and unlock your answer review.</li>
+          </ul>
+        </div>
+
+        <button type="submit" class="btn-primary btn-accent">Start Quiz →</button>
+      </form>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 2: ACTIVE TIMED EXAM SCREEN
+         ==================================================================== -->
+    <section id="examScreen" class="card exam-protected hidden">
+      <div class="q-header-row">
+        <span id="qNumberLabel" class="q-number-label">Question 1 of 25</span>
+        <button type="button" id="flagBtn" class="flag-btn">
+          <span>⚑</span>
+          <span id="flagBtnText">Flag for Review</span>
+        </button>
+      </div>
+
+      <div id="questionStem" class="question-stem"></div>
+      <div id="optionsContainer" class="options-list" role="radiogroup" aria-label="Answer choices"></div>
+    </section>
+
+    <!-- ====================================================================
+         SCREEN 3: RESULTS, DIAGNOSTIC, RECEIPT & REVIEW SCREEN
+         ==================================================================== -->
+    <section id="resultsScreen" class="results-stack hidden">
+      <!-- Hero Summary Card -->
+      <div class="card">
+        <div class="score-hero">
+          <div class="student-meta">
+            <h2 id="resStudentName">Student Name</h2>
+            <p id="resStudentClass"></p>
+            <p id="resDateTime" style="margin-top:0.2rem; font-size:0.82rem; color:var(--text-muted);"></p>
+          </div>
+          <div class="score-circle">
+            <span id="resTotalScore" class="score-big">0 / 25</span>
+            <span id="resPercent" class="score-pct">0%</span>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <span class="stat-chip">⏱ Time Taken: <strong id="resTimeTaken">00:00</strong></span>
+          <span id="resProctorBadge" class="status-badge clean">✓ Clean — 0 switches</span>
+        </div>
+      </div>
+
+      <!-- Diagnostic Breakdown Card -->
+      <div class="card">
+        <h3 class="section-title">Section-by-Section Diagnostic</h3>
+        <div class="diag-row">
+          <div class="diag-label-row">
+            <span>Grammar</span>
+            <span id="diagGrammarScore">0 / 10</span>
+          </div>
+          <div class="diag-bar-track">
+            <div id="diagGrammarBar" class="diag-bar-fill"></div>
+          </div>
+        </div>
+        <div class="diag-row">
+          <div class="diag-label-row">
+            <span>Vocabulary</span>
+            <span id="diagVocabScore">0 / 10</span>
+          </div>
+          <div class="diag-bar-track">
+            <div id="diagVocabBar" class="diag-bar-fill"></div>
+          </div>
+        </div>
+        <div class="diag-row">
+          <div class="diag-label-row">
+            <span>How To</span>
+            <span id="diagHowToScore">0 / 5</span>
+          </div>
+          <div class="diag-bar-track">
+            <div id="diagHowToBar" class="diag-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory Telegram Group Sharing Gate Card -->
+      <div class="card telegram-gate-card">
+        <div class="telegram-gate-badge">Required Step</div>
+        <h3 class="section-title" style="margin-bottom:0.45rem;">Required: Send Your Result to the Class Telegram Group</h3>
+        <p style="margin:0 0 1rem; font-size:0.9rem; color:var(--text-secondary);">
+          You must send your verified exam receipt to your class Telegram group to complete submission and unlock your full Answer Review &amp; Explanations below.
+        </p>
+        <div id="receiptPreview" class="receipt-box"></div>
+        <div class="receipt-actions">
+          <button type="button" id="telegramShareBtn" class="btn-telegram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.944 2.506a1.5 1.5 0 0 0-1.566-.208L2.63 9.754a1.5 1.5 0 0 0 .095 2.796l4.46 1.566 1.71 5.362a1.25 1.25 0 0 0 2.11.49l2.49-2.67 4.463 3.285a1.5 1.5 0 0 0 2.356-.906l3.01-15.61a1.5 1.5 0 0 0-1.38-1.561zM9.45 14.37l-.74 3.41-1.08-3.39 9.95-7.43-8.13 7.41z"/>
+            </svg>
+            <span id="telegramBtnLabel">Send Result to Telegram Group</span>
+          </button>
+          <div id="telegramStatusPill" class="telegram-status-pill hidden" role="status">
+            Telegram opened! Select your class group and tap Send. (Receipt also copied to clipboard as backup.)
+          </div>
+          <button type="button" id="retakeBtn" class="btn-secondary hidden">
+            ↻ Start New Attempt
+          </button>
+        </div>
+      </div>
+
+      <!-- Locked Placeholder (Shown BEFORE Telegram Share) -->
+      <div id="lockedReviewCard" class="card locked-review-card">
+        <div class="lock-icon-wrap" aria-hidden="true">🔒</div>
+        <h3 class="locked-review-title">Answer Review Locked</h3>
+        <p class="locked-review-text">
+          Locked — Send your result on Telegram above to unlock the full answer key &amp; explanations.
+        </p>
+      </div>
+
+      <!-- Post-Quiz Answer Review Card (Unlocked AFTER Telegram Share) -->
+      <div id="reviewCard" class="card hidden">
+        <h3 class="section-title">Answer Review &amp; Explanations</h3>
+        <div id="reviewFilters" class="filter-pills">
+          <button type="button" class="filter-pill active" data-filter="all">All (25)</button>
+          <button type="button" class="filter-pill" data-filter="incorrect" id="filterIncorrectBtn">Incorrect</button>
+          <button type="button" class="filter-pill" data-filter="correct" id="filterCorrectBtn">Correct</button>
+          <button type="button" class="filter-pill" data-filter="Grammar">Grammar (10)</button>
+          <button type="button" class="filter-pill" data-filter="Vocabulary">Vocabulary (10)</button>
+          <button type="button" class="filter-pill" data-filter="How To">How To (5)</button>
+        </div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">Teacher Hassani-Nejad</footer>
+
+  <!-- ======================================================================
+       FIXED BOTTOM NAVIGATION BAR (Active Exam Only)
+       ====================================================================== -->
+  <nav id="examBottomBar" class="exam-bottom-bar hidden" aria-label="Question navigation">
+    <div class="exam-bottom-inner">
+      <button type="button" id="prevBtn" class="btn-secondary">← Previous</button>
+      <button type="button" id="openNavBtn" class="nav-grid-btn">☰ Grid</button>
+      <button type="button" id="nextBtn" class="btn-primary" style="min-height:46px; padding:0.6rem 0.9rem;">Next →</button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================
+       MODAL 1: QUESTION NAVIGATOR (5x5 Grid)
+       ====================================================================== -->
+  <div id="navModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="navModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="navModalTitle" class="modal-title">Question Navigator</h3>
+        <button type="button" id="closeNavBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="navGrid" class="nav-grid"></div>
+      <div class="nav-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--navy-800);"></span> Answered</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--bg-surface-alt); border:1px solid var(--border-strong);"></span> Unanswered</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--accent); border-radius:50%;"></span> Flagged</span>
+      </div>
+      <button type="button" id="navSubmitBtn" class="btn-primary btn-accent">Finish &amp; Submit Exam</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: SUBMIT CONFIRMATION
+       ====================================================================== -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle" class="modal-title">Submit Your Exam?</h3>
+        <button type="button" id="closeConfirmBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <p style="margin:0; font-size:0.9rem; color:var(--text-secondary);">
+        Please review your progress before finalizing. You cannot change answers after submitting.
+      </p>
+      <div class="confirm-stats">
+        <div class="confirm-stat-box">
+          <div id="confAnswered" class="confirm-stat-num" style="color:var(--success);">0</div>
+          <div class="confirm-stat-lbl">Answered</div>
+        </div>
+        <div class="confirm-stat-box">
+          <div id="confUnanswered" class="confirm-stat-num" style="color:var(--danger);">0</div>
+          <div class="confirm-stat-lbl">Unanswered</div>
+        </div>
+        <div class="confirm-stat-box">
+          <div id="confFlagged" class="confirm-stat-num" style="color:var(--accent);">0</div>
+          <div class="confirm-stat-lbl">Flagged</div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelSubmitBtn" class="btn-secondary">Keep Working</button>
+        <button type="button" id="confirmSubmitBtn" class="btn-primary btn-accent">Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       APPLICATION LOGIC (100% Offline Vanilla JS)
+       ====================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* --------------------------------------------------------------------
+         CONFIGURATION
+         -------------------------------------------------------------------- */
+      const EXAM_DURATION_SECONDS = 15 * 60;
+      const RECEIPT_SALT = "SO3-B1-U1A-HASSANI-NEJAD-2026";
+      const FONT_STEPS = [14, 16, 18, 20];
+      const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+      /* --------------------------------------------------------------------
+         VERIFIED 25 QUIZ ITEMS (Speakout 3rd Edition B1 - Unit 1 Quick Quiz A)
+         -------------------------------------------------------------------- */
+      const QUIZ_BANK = [
+        // GRAMMAR (10 items)
+        {
+          id: 1,
+          section: "Grammar",
+          type: "sentence",
+          sentence: "She usually {blank} with her friends on Friday nights.",
+          options: ["go out", "goes out", "is going out", "does go out"],
+          answer: "goes out",
+          why: "Use the present simple with third-person singular (-es) for regular habits with 'usually'."
+        },
+        {
+          id: 2,
+          section: "Grammar",
+          type: "sentence",
+          sentence: "What time {blank} work in the mornings?",
+          options: ["do you start", "does you start", "you start", "are you starting"],
+          answer: "do you start",
+          why: "Use 'do + you + base verb' for present simple questions about daily routines."
+        },
+        {
+          id: 3,
+          section: "Grammar",
+          type: "sentence",
+          sentence: "Teresa {blank} her lunch at the moment.",
+          options: ["have", "has", "are having", "is having"],
+          answer: "is having",
+          why: "Use the present continuous ('is having') for an action happening right now ('at the moment')."
+        },
+        {
+          id: 4,
+          section: "Grammar",
+          type: "sentence",
+          sentence: "{blank} that history book I gave you?",
+          options: ["You read", "You are reading", "Do you read", "Are you reading"],
+          answer: "Are you reading",
+          why: "Use the present continuous question form ('Are you + -ing') for an ongoing activity around now."
+        },
+        {
+          id: 5,
+          section: "Grammar",
+          type: "sentence",
+          sentence: "Can you imagine {blank} a million euros?",
+          options: ["win", "to win", "winning", "won"],
+          answer: "winning",
+          why: "The verb 'imagine' is followed by the -ing form (gerund): 'imagine winning'."
+        },
+        {
+          id: 6,
+          section: "Grammar",
+          type: "sentence",
+          sentence: "I don't expect {blank} Gerard at the meeting.",
+          options: ["see", "to see", "seeing", "seen"],
+          answer: "to see",
+          why: "The verb 'expect' is followed by 'to' + infinitive: 'expect to see'."
+        },
+        {
+          id: 7,
+          section: "Grammar",
+          type: "sentence",
+          sentence: "After {blank} the museum, we went to a café.",
+          options: ["leave", "to leave", "leaving", "left"],
+          answer: "leaving",
+          why: "Prepositions like 'after' are followed by the -ing form: 'After leaving...'."
+        },
+        {
+          id: 8,
+          section: "Grammar",
+          type: "sentence",
+          sentence: "She lives {blank} far from the office.",
+          options: ["quite", "quite a", "a lot", "fair"],
+          answer: "quite",
+          why: "Use 'quite' directly before an adjective or adverb ('quite far'). 'Quite a' needs a noun, and 'fair' would need to be 'fairly'."
+        },
+        {
+          id: 9,
+          section: "Grammar",
+          type: "sentence",
+          sentence: "I'd like to spend {blank} more time with my children.",
+          options: ["bit", "a bit", "quite", "fairly"],
+          answer: "a bit",
+          why: "Use 'a bit' (not 'bit', 'quite', or 'fairly') to modify comparative forms like 'more time'."
+        },
+        {
+          id: 10,
+          section: "Grammar",
+          type: "sentence",
+          sentence: "They've got {blank} old house in the country.",
+          options: ["quite", "a quite", "quite an", "a more"],
+          answer: "quite an",
+          why: "The correct word order is 'quite + a/an + adjective + singular noun', using 'an' before the vowel sound in 'old'."
+        },
+
+        // VOCABULARY (10 items)
+        {
+          id: 11,
+          section: "Vocabulary",
+          type: "sentence",
+          sentence: "John and I agreed to {blank} by email.",
+          options: ["look up to", "take after", "stay in touch", "get on well"],
+          answer: "stay in touch",
+          why: "'Stay in touch' means to keep communicating with someone regularly."
+        },
+        {
+          id: 12,
+          section: "Vocabulary",
+          type: "sentence",
+          sentence: "I've got a few {blank}. I've known them since school.",
+          options: ["close friends", "grandparents", "managers", "partners"],
+          answer: "close friends",
+          why: "'Close friends' are friends you know very well and trust, often for many years."
+        },
+        {
+          id: 13,
+          section: "Vocabulary",
+          type: "sentence",
+          sentence: "The children are {blank}, so sometimes I can't hear the TV.",
+          options: ["bossy", "funny", "helpful", "noisy"],
+          answer: "noisy",
+          why: "'Noisy' describes people or places that make a lot of loud sound."
+        },
+        {
+          id: 14,
+          section: "Vocabulary",
+          type: "sentence",
+          sentence: "Kate is very {blank}. She always stays calm.",
+          options: ["bossy", "generous", "patient", "rude"],
+          answer: "patient",
+          why: "A 'patient' person stays calm and does not get annoyed easily."
+        },
+        {
+          id: 15,
+          section: "Vocabulary",
+          type: "sentence",
+          sentence: "Toni's {blank} to leave her job. It's a really bad idea.",
+          options: ["crazy", "easy-going", "helpful", "serious"],
+          answer: "crazy",
+          why: "We say someone is 'crazy to do something' when their decision seems very foolish or unwise."
+        },
+        {
+          id: 16,
+          section: "Vocabulary",
+          type: "sentence",
+          sentence: "You need a {blank} to look after all your plants.",
+          options: ["chef", "gardener", "journalist", "mechanic"],
+          answer: "gardener",
+          why: "A 'gardener' is a person whose job is to care for plants and gardens."
+        },
+        {
+          id: 17,
+          section: "Vocabulary",
+          type: "sentence",
+          sentence: "I've asked a {blank} to help me organise my money.",
+          options: ["firefighter", "financial consultant", "plumber", "musician"],
+          answer: "financial consultant",
+          why: "A 'financial consultant' advises people on how to manage and invest their money."
+        },
+        {
+          id: 18,
+          section: "Vocabulary",
+          type: "sentence",
+          sentence: "Idris works {blank} in a restaurant. He only works on Saturdays.",
+          options: ["part-time", "full-time", "out of work", "volunteer"],
+          answer: "part-time",
+          why: "'Part-time' means working fewer hours or days than a standard full working week."
+        },
+        {
+          id: 19,
+          section: "Vocabulary",
+          type: "sentence",
+          sentence: "Lidia organises the {blank}. She makes sure we get paid.",
+          options: ["professions", "qualifications", "runs", "wages"],
+          answer: "wages",
+          why: "'Wages' refers to the money paid to workers for their work."
+        },
+        {
+          id: 20,
+          section: "Vocabulary",
+          type: "sentence",
+          sentence: "I'd like to have a {blank} in medicine after I finish university.",
+          options: ["career", "profession", "volunteer", "responsible"],
+          answer: "career",
+          why: "The natural collocation is 'have a career in [a field]', referring to your long-term working path."
+        },
+
+        // HOW TO (5 items)
+        {
+          id: 21,
+          section: "How To",
+          type: "sentence",
+          sentence: "{blank}, is anyone using this pen?",
+          options: ["Excuse", "Excuse me", "Mind", "Mind you"],
+          answer: "Excuse me",
+          why: "Use 'Excuse me' to politely get someone's attention before asking a question."
+        },
+        {
+          id: 22,
+          section: "How To",
+          type: "dialogue",
+          speakerA: "Is this your first time here?",
+          speakerB: "{blank}",
+          options: ["Go ahead.", "What about you?", "No problem.", "Yes. And you?"],
+          answer: "Yes. And you?",
+          why: "'Yes. And you?' directly answers the yes/no question and naturally keeps the conversation going."
+        },
+        {
+          id: 23,
+          section: "How To",
+          type: "sentence",
+          sentence: "{blank} you mind if I sit here?",
+          options: ["Are", "Did", "Do", "Is"],
+          answer: "Do",
+          why: "Use the polite permission phrase 'Do you mind if I...?' when asking to do something."
+        },
+        {
+          id: 24,
+          section: "How To",
+          type: "sentence",
+          sentence: "Nice {blank} to you.",
+          options: ["talk", "talks", "talked", "talking"],
+          answer: "talking",
+          why: "'Nice talking to you' (with the -ing form) is a fixed friendly phrase used when ending a conversation."
+        },
+        {
+          id: 25,
+          section: "How To",
+          type: "dialogue",
+          speakerA: "Can I have the last biscuit?",
+          speakerB: "{blank} my guest.",
+          options: ["Be", "Go", "Help", "Not"],
+          answer: "Be",
+          why: "'Be my guest' is a polite idiom meaning 'Yes, please go ahead'."
+        }
+      ];
+
+      /* --------------------------------------------------------------------
+         APPLICATION STATE
+         -------------------------------------------------------------------- */
+      const state = {
+        screen: "start", // "start" | "exam" | "results"
+        fontStepIndex: 1, // default 16px
+        studentName: "",
+        studentClass: "",
+        questions: [], // shuffled copies with shuffled options
+        currentIndex: 0,
+        answers: {}, // { [shuffledIdx]: chosenOptionString }
+        flagged: {}, // { [shuffledIdx]: true }
+        remainingSeconds: EXAM_DURATION_SECONDS,
+        timerInterval: null,
+        startTimestamp: null,
+        endTimestamp: null,
+        focusLosses: 0,
+        lastFocusLossTime: 0,
+        pendingReturnToast: false,
+        receiptText: "",
+        telegramShared: false,
+        activeReviewFilter: "all"
+      };
+
+      /* --------------------------------------------------------------------
+         DOM REFERENCES
+         -------------------------------------------------------------------- */
+      const el = {
+        html: document.documentElement,
+        fontDownBtn: document.getElementById("fontDownBtn"),
+        fontUpBtn: document.getElementById("fontUpBtn"),
+        themeToggleBtn: document.getElementById("themeToggleBtn"),
+
+        examStatusStrip: document.getElementById("examStatusStrip"),
+        headerQCounter: document.getElementById("headerQCounter"),
+        headerSectionPill: document.getElementById("headerSectionPill"),
+        timerPill: document.getElementById("timerPill"),
+        timerText: document.getElementById("timerText"),
+        examProgressFill: document.getElementById("examProgressFill"),
+
+        proctorToast: document.getElementById("proctorToast"),
+        proctorToastMsg: document.getElementById("proctorToastMsg"),
+        dismissToastBtn: document.getElementById("dismissToastBtn"),
+
+        startScreen: document.getElementById("startScreen"),
+        startForm: document.getElementById("startForm"),
+        studentNameInput: document.getElementById("studentNameInput"),
+        studentClassInput: document.getElementById("studentClassInput"),
+        nameError: document.getElementById("nameError"),
+
+        examScreen: document.getElementById("examScreen"),
+        qNumberLabel: document.getElementById("qNumberLabel"),
+        flagBtn: document.getElementById("flagBtn"),
+        flagBtnText: document.getElementById("flagBtnText"),
+        questionStem: document.getElementById("questionStem"),
+        optionsContainer: document.getElementById("optionsContainer"),
+        examBottomBar: document.getElementById("examBottomBar"),
+        prevBtn: document.getElementById("prevBtn"),
+        openNavBtn: document.getElementById("openNavBtn"),
+        nextBtn: document.getElementById("nextBtn"),
+
+        navModal: document.getElementById("navModal"),
+        closeNavBtn: document.getElementById("closeNavBtn"),
+        navGrid: document.getElementById("navGrid"),
+        navSubmitBtn: document.getElementById("navSubmitBtn"),
+
+        confirmModal: document.getElementById("confirmModal"),
+        closeConfirmBtn: document.getElementById("closeConfirmBtn"),
+        confAnswered: document.getElementById("confAnswered"),
+        confUnanswered: document.getElementById("confUnanswered"),
+        confFlagged: document.getElementById("confFlagged"),
+        cancelSubmitBtn: document.getElementById("cancelSubmitBtn"),
+        confirmSubmitBtn: document.getElementById("confirmSubmitBtn"),
+
+        resultsScreen: document.getElementById("resultsScreen"),
+        resStudentName: document.getElementById("resStudentName"),
+        resStudentClass: document.getElementById("resStudentClass"),
+        resDateTime: document.getElementById("resDateTime"),
+        resTotalScore: document.getElementById("resTotalScore"),
+        resPercent: document.getElementById("resPercent"),
+        resTimeTaken: document.getElementById("resTimeTaken"),
+        resProctorBadge: document.getElementById("resProctorBadge"),
+
+        diagGrammarScore: document.getElementById("diagGrammarScore"),
+        diagGrammarBar: document.getElementById("diagGrammarBar"),
+        diagVocabScore: document.getElementById("diagVocabScore"),
+        diagVocabBar: document.getElementById("diagVocabBar"),
+        diagHowToScore: document.getElementById("diagHowToScore"),
+        diagHowToBar: document.getElementById("diagHowToBar"),
+
+        receiptPreview: document.getElementById("receiptPreview"),
+        telegramShareBtn: document.getElementById("telegramShareBtn"),
+        telegramBtnLabel: document.getElementById("telegramBtnLabel"),
+        telegramStatusPill: document.getElementById("telegramStatusPill"),
+        retakeBtn: document.getElementById("retakeBtn"),
+        lockedReviewCard: document.getElementById("lockedReviewCard"),
+        reviewCard: document.getElementById("reviewCard"),
+
+        reviewFilters: document.getElementById("reviewFilters"),
+        filterIncorrectBtn: document.getElementById("filterIncorrectBtn"),
+        filterCorrectBtn: document.getElementById("filterCorrectBtn"),
+        reviewList: document.getElementById("reviewList")
+      };
+
+      /* --------------------------------------------------------------------
+         UTILITIES: SHUFFLE, FORMAT, ESCAPE, PURE-JS SHA-256
+         -------------------------------------------------------------------- */
+      function fisherYatesShuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function formatMMSS(totalSeconds) {
+        const safe = Math.max(0, Math.floor(totalSeconds));
+        const m = String(Math.floor(safe / 60)).padStart(2, "0");
+        const s = String(safe % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /**
+       * Pure-JavaScript SHA-256 (FIPS 180-4 compliant).
+       * Works 100% offline on file:// and content:// mobile contexts.
+       */
+      function sha256Hex(message) {
+        const utf8 = unescape(encodeURIComponent(message));
+        const bytes = [];
+        for (let i = 0; i < utf8.length; i++) {
+          bytes.push(utf8.charCodeAt(i));
+        }
+
+        const bitLen = bytes.length * 8;
+        bytes.push(0x80);
+        while ((bytes.length % 64) !== 56) {
+          bytes.push(0x00);
+        }
+
+        const highBits = Math.floor(bitLen / 0x100000000);
+        const lowBits = bitLen >>> 0;
+        bytes.push(
+          (highBits >>> 24) & 0xff, (highBits >>> 16) & 0xff, (highBits >>> 8) & 0xff, highBits & 0xff,
+          (lowBits >>> 24) & 0xff, (lowBits >>> 16) & 0xff, (lowBits >>> 8) & 0xff, lowBits & 0xff
+        );
+
+        const K = [
+          0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+          0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+          0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+          0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+          0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+        ];
+
+        let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+        let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+
+        const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+        const W = new Array(64);
+
+        for (let offset = 0; offset < bytes.length; offset += 64) {
+          for (let i = 0; i < 16; i++) {
+            W[i] = (
+              (bytes[offset + i * 4] << 24) |
+              (bytes[offset + i * 4 + 1] << 16) |
+              (bytes[offset + i * 4 + 2] << 8) |
+              (bytes[offset + i * 4 + 3])
+            ) >>> 0;
+          }
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(7, W[i - 15]) ^ rotr(18, W[i - 15]) ^ (W[i - 15] >>> 3);
+            const s1 = rotr(17, W[i - 2]) ^ rotr(19, W[i - 2]) ^ (W[i - 2] >>> 10);
+            W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+          }
+
+          let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+            const ch = (e & f) ^ ((~e) & g);
+            const temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+            const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const temp2 = (S0 + maj) >>> 0;
+
+            h = g;
+            g = f;
+            f = e;
+            e = (d + temp1) >>> 0;
+            d = c;
+            c = b;
+            b = a;
+            a = (temp1 + temp2) >>> 0;
+          }
+
+          h0 = (h0 + a) >>> 0;
+          h1 = (h1 + b) >>> 0;
+          h2 = (h2 + c) >>> 0;
+          h3 = (h3 + d) >>> 0;
+          h4 = (h4 + e) >>> 0;
+          h5 = (h5 + f) >>> 0;
+          h6 = (h6 + g) >>> 0;
+          h7 = (h7 + h) >>> 0;
+        }
+
+        const toHex = (n) => n.toString(16).padStart(8, "0");
+        return (
+          toHex(h0) + toHex(h1) + toHex(h2) + toHex(h3) +
+          toHex(h4) + toHex(h5) + toHex(h6) + toHex(h7)
+        ).toUpperCase();
+      }
+
+      /* --------------------------------------------------------------------
+         THEME & FONT SIZE CONTROLS
+         -------------------------------------------------------------------- */
+      function applyFontStep() {
+        const px = FONT_STEPS[state.fontStepIndex];
+        el.html.style.setProperty("--base-font-size", px + "px");
+        el.fontDownBtn.disabled = state.fontStepIndex === 0;
+        el.fontUpBtn.disabled = state.fontStepIndex === FONT_STEPS.length - 1;
+      }
+
+      el.fontDownBtn.addEventListener("click", () => {
+        if (state.fontStepIndex > 0) {
+          state.fontStepIndex--;
+          applyFontStep();
+        }
+      });
+
+      el.fontUpBtn.addEventListener("click", () => {
+        if (state.fontStepIndex < FONT_STEPS.length - 1) {
+          state.fontStepIndex++;
+          applyFontStep();
+        }
+      });
+
+      el.themeToggleBtn.addEventListener("click", () => {
+        const isDark = el.html.getAttribute("data-theme") === "dark";
+        const nextTheme = isDark ? "light" : "dark";
+        el.html.setAttribute("data-theme", nextTheme);
+        el.themeToggleBtn.textContent = isDark ? "🌙" : "☀️";
+        try {
+          localStorage.setItem("so3_b1_u1a_theme", nextTheme);
+        } catch (_) {}
+      });
+
+      // Restore persisted theme if available
+      try {
+        const savedTheme = localStorage.getItem("so3_b1_u1a_theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          el.html.setAttribute("data-theme", savedTheme);
+          el.themeToggleBtn.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+        }
+      } catch (_) {}
+
+      /* --------------------------------------------------------------------
+         PROCTORING: FOCUS-LOSS TRACKING & TOAST
+         -------------------------------------------------------------------- */
+      let toastTimeout = null;
+      function showProctorToast() {
+        const count = state.focusLosses;
+        el.proctorToastMsg.textContent = `⚠ Focus loss recorded (${count}) — please stay on the quiz tab.`;
+        el.proctorToast.classList.remove("hidden");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          el.proctorToast.classList.add("hidden");
+        }, 5000);
+      }
+
+      el.dismissToastBtn.addEventListener("click", () => {
+        el.proctorToast.classList.add("hidden");
+      });
+
+      function recordFocusLoss() {
+        if (state.screen !== "exam") return;
+        const now = Date.now();
+        if (now - state.lastFocusLossTime < 1500) return; // 1500ms debounce
+        state.lastFocusLossTime = now;
+        state.focusLosses++;
+        state.pendingReturnToast = true;
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (state.screen !== "exam") return;
+        if (document.hidden) {
+          recordFocusLoss();
+        } else if (state.pendingReturnToast) {
+          state.pendingReturnToast = false;
+          showProctorToast();
+        }
+      });
+
+      window.addEventListener("blur", () => {
+        if (state.screen !== "exam") return;
+        recordFocusLoss();
+      });
+
+      window.addEventListener("focus", () => {
+        if (state.screen !== "exam") return;
+        if (state.pendingReturnToast) {
+          state.pendingReturnToast = false;
+          showProctorToast();
+        }
+      });
+
+      // Block context menu, copy/cut/paste, and common inspect shortcuts during exam
+      document.addEventListener("contextmenu", (e) => {
+        if (state.screen === "exam") e.preventDefault();
+      });
+
+      ["copy", "cut", "paste"].forEach((evt) => {
+        document.addEventListener(evt, (e) => {
+          if (state.screen === "exam") e.preventDefault();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (state.screen !== "exam") return;
+        const key = e.key.toLowerCase();
+        if (
+          e.key === "F12" ||
+          ((e.ctrlKey || e.metaKey) && (key === "c" || key === "u" || key === "x" || key === "p"))
+        ) {
+          e.preventDefault();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         SCREEN 1 -> SCREEN 2: START EXAM
+         -------------------------------------------------------------------- */
+      el.startForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = el.studentNameInput.value.trim();
+        if (name.length < 2) {
+          el.nameError.textContent = "Please enter your full name (at least 2 characters) to start.";
+          el.nameError.classList.remove("hidden");
+          el.studentNameInput.focus();
+          return;
+        }
+        el.nameError.classList.add("hidden");
+        state.studentName = name;
+        state.studentClass = el.studentClassInput.value.trim();
+
+        // Fisher-Yates shuffle questions AND each question's 4 options independently
+        state.questions = fisherYatesShuffle(QUIZ_BANK).map((q) => ({
+          ...q,
+          shuffledOptions: fisherYatesShuffle(q.options)
+        }));
+
+        state.currentIndex = 0;
+        state.answers = {};
+        state.flagged = {};
+        state.focusLosses = 0;
+        state.lastFocusLossTime = 0;
+        state.pendingReturnToast = false;
+        state.telegramShared = false;
+        state.remainingSeconds = EXAM_DURATION_SECONDS;
+        state.startTimestamp = Date.now();
+        state.screen = "exam";
+
+        el.startScreen.classList.add("hidden");
+        el.examStatusStrip.classList.remove("hidden");
+        el.examScreen.classList.remove("hidden");
+        el.examBottomBar.classList.remove("hidden");
+
+        renderCurrentQuestion();
+        startTimer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      el.studentNameInput.addEventListener("input", () => {
+        if (el.studentNameInput.value.trim()) {
+          el.nameError.classList.add("hidden");
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         TIMER LOGIC
+         -------------------------------------------------------------------- */
+      function updateTimerUI() {
+        el.timerText.textContent = formatMMSS(state.remainingSeconds);
+        el.timerPill.classList.remove("warn", "danger");
+        if (state.remainingSeconds <= 60) {
+          el.timerPill.classList.add("danger");
+        } else if (state.remainingSeconds <= 180) {
+          el.timerPill.classList.add("warn");
+        }
+      }
+
+      function startTimer() {
+        updateTimerUI();
+        clearInterval(state.timerInterval);
+        state.timerInterval = setInterval(() => {
+          state.remainingSeconds--;
+          updateTimerUI();
+          if (state.remainingSeconds <= 0) {
+            clearInterval(state.timerInterval);
+            finalizeExam();
+          }
+        }, 1000);
+      }
+
+      /* --------------------------------------------------------------------
+         SCREEN 2: RENDER QUESTION & INTERACTIVE GAP-FILL
+         -------------------------------------------------------------------- */
+      function buildGapHtml(text, selectedValue) {
+        const escaped = escapeHtml(text);
+        const pill = selectedValue
+          ? `<span class="blank-pill filled">${escapeHtml(selectedValue)}</span>`
+          : `<span class="blank-pill">________</span>`;
+        return escaped.replace("{blank}", pill);
+      }
+
+      function renderCurrentQuestion() {
+        const idx = state.currentIndex;
+        const q = state.questions[idx];
+        const selected = state.answers[idx] || null;
+        const isFlagged = Boolean(state.flagged[idx]);
+        const answeredCount = Object.keys(state.answers).length;
+
+        // Top status bar
+        el.headerQCounter.textContent = `Q ${idx + 1} / ${state.questions.length}`;
+        el.headerSectionPill.textContent = q.section;
+        el.examProgressFill.style.width = `${(answeredCount / state.questions.length) * 100}%`;
+
+        // Question header & Flag
+        el.qNumberLabel.textContent = `Question ${idx + 1} of ${state.questions.length}`;
+        el.flagBtn.classList.toggle("flagged", isFlagged);
+        el.flagBtnText.textContent = isFlagged ? "Flagged" : "Flag for Review";
+
+        // Stem (Sentence or 2-Speaker Dialogue)
+        if (q.type === "dialogue") {
+          el.questionStem.innerHTML = `
+            <div class="dialogue-box">
+              <div class="dialogue-line">
+                <span class="speaker-tag">A:</span>
+                <span>${escapeHtml(q.speakerA)}</span>
+              </div>
+              <div class="dialogue-line">
+                <span class="speaker-tag">B:</span>
+                <span>${buildGapHtml(q.speakerB, selected)}</span>
+              </div>
+            </div>
+          `;
+        } else {
+          el.questionStem.innerHTML = buildGapHtml(q.sentence, selected);
+        }
+
+        // Options A-D
+        el.optionsContainer.innerHTML = "";
+        q.shuffledOptions.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-card" + (selected === optText ? " selected" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", selected === optText ? "true" : "false");
+          btn.innerHTML = `
+            <span class="option-letter">${OPTION_LETTERS[optIdx]}</span>
+            <span class="option-text">${escapeHtml(optText)}</span>
+          `;
+          btn.addEventListener("click", () => {
+            state.answers[idx] = optText;
+            renderCurrentQuestion();
+          });
+          el.optionsContainer.appendChild(btn);
+        });
+
+        // Bottom bar buttons
+        el.prevBtn.disabled = idx === 0;
+        if (idx === state.questions.length - 1) {
+          el.nextBtn.textContent = "Finish & Submit";
+          el.nextBtn.classList.add("btn-accent");
+        } else {
+          el.nextBtn.textContent = "Next →";
+          el.nextBtn.classList.remove("btn-accent");
+        }
+      }
+
+      el.flagBtn.addEventListener("click", () => {
+        const idx = state.currentIndex;
+        if (state.flagged[idx]) {
+          delete state.flagged[idx];
+        } else {
+          state.flagged[idx] = true;
+        }
+        renderCurrentQuestion();
+      });
+
+      el.prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderCurrentQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          renderCurrentQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          openConfirmModal();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         QUESTION NAVIGATOR MODAL (5x5 Grid)
+         -------------------------------------------------------------------- */
+      function openNavModal() {
+        el.navGrid.innerHTML = "";
+        state.questions.forEach((_, idx) => {
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "nav-cell";
+          if (state.answers[idx] !== undefined) cell.classList.add("answered");
+          if (idx === state.currentIndex) cell.classList.add("current");
+          if (state.flagged[idx]) cell.classList.add("flagged");
+          cell.textContent = String(idx + 1);
+          cell.addEventListener("click", () => {
+            state.currentIndex = idx;
+            closeNavModal();
+            renderCurrentQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+          el.navGrid.appendChild(cell);
+        });
+        el.navModal.classList.remove("hidden");
+      }
+
+      function closeNavModal() {
+        el.navModal.classList.add("hidden");
+      }
+
+      el.openNavBtn.addEventListener("click", openNavModal);
+      el.closeNavBtn.addEventListener("click", closeNavModal);
+      el.navModal.addEventListener("click", (e) => {
+        if (e.target === el.navModal) closeNavModal();
+      });
+      el.navSubmitBtn.addEventListener("click", () => {
+        closeNavModal();
+        openConfirmModal();
+      });
+
+      /* --------------------------------------------------------------------
+         SUBMIT CONFIRMATION MODAL
+         -------------------------------------------------------------------- */
+      function openConfirmModal() {
+        const total = state.questions.length;
+        const answered = Object.keys(state.answers).length;
+        const unanswered = total - answered;
+        const flagged = Object.keys(state.flagged).length;
+
+        el.confAnswered.textContent = String(answered);
+        el.confUnanswered.textContent = String(unanswered);
+        el.confFlagged.textContent = String(flagged);
+        el.confirmModal.classList.remove("hidden");
+      }
+
+      function closeConfirmModal() {
+        el.confirmModal.classList.add("hidden");
+      }
+
+      el.closeConfirmBtn.addEventListener("click", closeConfirmModal);
+      el.cancelSubmitBtn.addEventListener("click", closeConfirmModal);
+      el.confirmModal.addEventListener("click", (e) => {
+        if (e.target === el.confirmModal) closeConfirmModal();
+      });
+      el.confirmSubmitBtn.addEventListener("click", () => {
+        closeConfirmModal();
+        finalizeExam();
+      });
+
+      /* --------------------------------------------------------------------
+         SCREEN 3: FINALIZE, GRADE, RECEIPT & REVIEW
+         -------------------------------------------------------------------- */
+      function finalizeExam() {
+        if (state.screen === "results") return;
+        clearInterval(state.timerInterval);
+        state.endTimestamp = Date.now();
+        state.screen = "results";
+
+        el.examStatusStrip.classList.add("hidden");
+        el.examScreen.classList.add("hidden");
+        el.examBottomBar.classList.add("hidden");
+        el.proctorToast.classList.add("hidden");
+        el.navModal.classList.add("hidden");
+        el.confirmModal.classList.add("hidden");
+        el.resultsScreen.classList.remove("hidden");
+
+        // Calculate scores
+        const scores = { Grammar: 0, Vocabulary: 0, "How To": 0 };
+        let totalCorrect = 0;
+
+        state.questions.forEach((q, idx) => {
+          const chosen = state.answers[idx];
+          if (chosen === q.answer) {
+            totalCorrect++;
+            scores[q.section]++;
+          }
+        });
+
+        const totalQuestions = state.questions.length;
+        const pct = Math.round((totalCorrect / totalQuestions) * 100);
+        const elapsedSeconds = Math.min(
+          EXAM_DURATION_SECONDS,
+          Math.max(1, Math.round((state.endTimestamp - state.startTimestamp) / 1000))
+        );
+        const timeTakenStr = formatMMSS(elapsedSeconds);
+        const completedDate = new Date(state.endTimestamp);
+        const dateStr = completedDate.toLocaleString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        // Hero Summary
+        el.resStudentName.textContent = state.studentName;
+        el.resStudentClass.textContent = state.studentClass ? `Class / Group: ${state.studentClass}` : "Speakout 3rd Edition B1 — Unit 1 Quick Quiz A";
+        el.resDateTime.textContent = `Completed: ${dateStr}`;
+        el.resTotalScore.textContent = `${totalCorrect} / ${totalQuestions}`;
+        el.resPercent.textContent = `${pct}%`;
+        el.resTimeTaken.textContent = timeTakenStr;
+
+        // Proctoring Badge
+        el.resProctorBadge.className = "status-badge";
+        if (state.focusLosses === 0) {
+          el.resProctorBadge.classList.add("clean");
+          el.resProctorBadge.textContent = "✓ Clean — 0 switches";
+        } else if (state.focusLosses <= 2) {
+          el.resProctorBadge.classList.add("warn");
+          el.resProctorBadge.textContent = `⚠ ${state.focusLosses} focus ${state.focusLosses === 1 ? "loss" : "losses"}`;
+        } else {
+          el.resProctorBadge.classList.add("danger");
+          el.resProctorBadge.textContent = `⚠ ${state.focusLosses} focus losses`;
+        }
+
+        // Section Diagnostics
+        el.diagGrammarScore.textContent = `${scores.Grammar} / 10`;
+        el.diagVocabScore.textContent = `${scores.Vocabulary} / 10`;
+        el.diagHowToScore.textContent = `${scores["How To"]} / 5`;
+
+        requestAnimationFrame(() => {
+          el.diagGrammarBar.style.width = `${(scores.Grammar / 10) * 100}%`;
+          el.diagVocabBar.style.width = `${(scores.Vocabulary / 10) * 100}%`;
+          el.diagHowToBar.style.width = `${(scores["How To"] / 5) * 100}%`;
+        });
+
+        // Tamper-Resistant SHA-256 Verification Code
+        const isoStamp = completedDate.toISOString();
+        const canonicalPayload = [
+          state.studentName,
+          state.studentClass,
+          `${totalCorrect}/${totalQuestions}`,
+          `G:${scores.Grammar}/10`,
+          `V:${scores.Vocabulary}/10`,
+          `H:${scores["How To"]}/5`,
+          `T:${timeTakenStr}`,
+          `F:${state.focusLosses}`,
+          isoStamp,
+          RECEIPT_SALT
+        ].join("|");
+
+        const fullHash = sha256Hex(canonicalPayload);
+        const shortCode = `${fullHash.slice(0, 4)}-${fullHash.slice(4, 8)}-${fullHash.slice(8, 12)}`;
+
+        const receiptLines = [
+          "Speakout B1 — Unit 1 Quick Quiz (Version A)",
+          "----------------------------------",
+          `Student: ${state.studentName}`,
+          state.studentClass ? `Class: ${state.studentClass}` : null,
+          `Total Score: ${totalCorrect}/${totalQuestions} — ${pct}%`,
+          `Grammar ${scores.Grammar}/10 | Vocabulary ${scores.Vocabulary}/10 | How To ${scores["How To"]}/5`,
+          `Time Taken: ${timeTakenStr}`,
+          `Tab Switches / Warnings: ${state.focusLosses}`,
+          `Verification Code: ${shortCode}`,
+          "Teacher Hassani-Nejad"
+        ].filter(Boolean);
+
+        state.receiptText = receiptLines.join("\n");
+        el.receiptPreview.textContent = state.receiptText;
+
+        // Reset Mandatory Telegram Gate (Locked until shared)
+        state.telegramShared = false;
+        el.telegramBtnLabel.textContent = "Send Result to Telegram Group";
+        el.telegramStatusPill.classList.add("hidden");
+        el.retakeBtn.classList.add("hidden");
+        el.lockedReviewCard.classList.remove("hidden");
+        el.reviewCard.classList.add("hidden");
+
+        // Update Filter Pill counts
+        const incorrectCount = totalQuestions - totalCorrect;
+        el.filterIncorrectBtn.textContent = `Incorrect (${incorrectCount})`;
+        el.filterCorrectBtn.textContent = `Correct (${totalCorrect})`;
+
+        // Pre-render Answer Review (remains hidden until Telegram share)
+        state.activeReviewFilter = "all";
+        el.reviewFilters.querySelectorAll(".filter-pill").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-filter") === "all");
+        });
+        renderReviewList();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* --------------------------------------------------------------------
+         MANDATORY TELEGRAM SHARE & SILENT CLIPBOARD BACKUP
+         -------------------------------------------------------------------- */
+      function silentCopyReceipt(text) {
+        const fallbackCopy = () => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+          } catch (_) {}
+          document.body.removeChild(ta);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      el.telegramShareBtn.addEventListener("click", () => {
+        // 1. Silently copy receipt to clipboard as backup
+        silentCopyReceipt(state.receiptText);
+
+        // 2. Open Telegram share intent so student picks their class group
+        const tgUrl = `https://t.me/share/url?url=%20&text=${encodeURIComponent(state.receiptText)}`;
+        window.open(tgUrl, "_blank", "noopener,noreferrer");
+
+        // 3. Unlock Answer Review & New Attempt button
+        state.telegramShared = true;
+        el.telegramBtnLabel.textContent = "Share to Telegram Again";
+        el.telegramStatusPill.classList.remove("hidden");
+        el.lockedReviewCard.classList.add("hidden");
+        el.reviewCard.classList.remove("hidden");
+        el.retakeBtn.classList.remove("hidden");
+      });
+
+      el.retakeBtn.addEventListener("click", () => {
+        state.screen = "start";
+        el.resultsScreen.classList.add("hidden");
+        el.startScreen.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      /* --------------------------------------------------------------------
+         POST-QUIZ REVIEW & FILTERING
+         -------------------------------------------------------------------- */
+      el.reviewFilters.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-pill");
+        if (!btn) return;
+        el.reviewFilters.querySelectorAll(".filter-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeReviewFilter = btn.getAttribute("data-filter");
+        renderReviewList();
+      });
+
+      function renderReviewList() {
+        const filter = state.activeReviewFilter;
+        el.reviewList.innerHTML = "";
+
+        const items = state.questions
+          .map((q, idx) => ({
+            q,
+            idx,
+            chosen: state.answers[idx] || null,
+            isCorrect: state.answers[idx] === q.answer
+          }))
+          .filter((item) => {
+            if (filter === "all") return true;
+            if (filter === "incorrect") return !item.isCorrect;
+            if (filter === "correct") return item.isCorrect;
+            return item.q.section === filter;
+          });
+
+        if (items.length === 0) {
+          el.reviewList.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:1rem 0;">No items match this filter. Great job!</p>`;
+          return;
+        }
+
+        items.forEach(({ q, idx, chosen, isCorrect }) => {
+          const card = document.createElement("div");
+          card.className = `review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+          const filledWord = `<span class="review-correct-word">${escapeHtml(q.answer)}</span>`;
+          let stemHtml = "";
+          if (q.type === "dialogue") {
+            stemHtml = `
+              <div><strong>A:</strong> ${escapeHtml(q.speakerA)}</div>
+              <div><strong>B:</strong> ${escapeHtml(q.speakerB).replace("{blank}", filledWord)}</div>
+            `;
+          } else {
+            stemHtml = escapeHtml(q.sentence).replace("{blank}", filledWord);
+          }
+
+          const studentAnswerHtml = isCorrect
+            ? `<span class="ans-tag ok">✓ Your answer: ${escapeHtml(chosen)}</span>`
+            : `<span class="ans-tag bad">✕ Your answer: ${chosen ? escapeHtml(chosen) : "Unanswered"}</span>`;
+
+          card.innerHTML = `
+            <div class="review-top">
+              <span>Q${idx + 1} (Item #${q.id}) • ${escapeHtml(q.section)}</span>
+              <span>${isCorrect ? "Correct" : "Incorrect"}</span>
+            </div>
+            <div class="review-sentence">${stemHtml}</div>
+            <div class="review-answer-row">
+              ${studentAnswerHtml}
+              <button type="button" class="why-toggle" aria-expanded="false">Why? ▾</button>
+            </div>
+            <div class="why-drawer hidden">${escapeHtml(q.why)}</div>
+          `;
+
+          const whyBtn = card.querySelector(".why-toggle");
+          const whyDrawer = card.querySelector(".why-drawer");
+          whyBtn.addEventListener("click", () => {
+            const isOpen = !whyDrawer.classList.contains("hidden");
+            whyDrawer.classList.toggle("hidden", isOpen);
+            whyBtn.setAttribute("aria-expanded", String(!isOpen));
+            whyBtn.textContent = isOpen ? "Why? ▾" : "Why? ▴";
+          });
+
+          el.reviewList.appendChild(card);
+        });
+      }
+
+      // Initialize default font step
+      applyFontStep();
+    })();
+  </script>
+</body>
+</html>
